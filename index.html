@@ -69,12 +69,12 @@ h1{font-size:clamp(36px,7vw,64px);line-height:1.1;text-align:center;color:var(--
 .music-note{text-align:center;color:#a99b7b;font:11px/1.6 Arial,sans-serif;max-width:560px;margin:10px auto}
 footer{text-align:center;color:#766b52;font:10px Arial,sans-serif;letter-spacing:.12em;margin-top:45px}
 
-/* EFECTO BRILLO DE PRINCESA Y LLUVIA MÁGICA */
-.spark{position:fixed;z-index:25;pointer-events:none;width:8px;height:8px;border-radius:50%;background:#fff9cc;box-shadow:0 0 14px 4px #f7e4a8;animation:burst 1.2s ease-out forwards}
+/* EFECTO BRILLO DE PRINCESA Y LLUVIA SUTIL */
+.spark{position:fixed;z-index:25;pointer-events:none;width:7px;height:7px;border-radius:50%;background:#fff9cc;box-shadow:0 0 12px 3px #f7e4a8;animation:burst 1.2s ease-out forwards}
 @keyframes burst{0%{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(0.1);opacity:0}}
 
-.rain-spark{position:fixed;z-index:5;pointer-events:none;background:#fff9cc;border-radius:50%;box-shadow:0 0 10px 3px #f7e4a8;animation:fall linear infinite}
-@keyframes fall{0%{transform:translateY(-20px) scale(0.5);opacity:0}50%{opacity:1}100%{transform:translateY(105vh) scale(1.2);opacity:0}}
+.rain-spark{position:fixed;z-index:5;pointer-events:none;background:#f7e4a8;border-radius:50%;box-shadow:0 0 6px 1px #d8b66a;opacity:0.4;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-15px) scale(0.4);opacity:0}30%{opacity:0.6}70%{opacity:0.6}100%{transform:translateY(105vh) scale(1);opacity:0}}
 
 @media(max-width:500px){.person img{height:200px}.person h3{font-size:16px}.person p{font-size:10px}.collage img{height:210px}.envelope{height:270px}}
 </style>
@@ -182,28 +182,28 @@ footer{text-align:center;color:#766b52;font:10px Arial,sans-serif;letter-spacing
   const bgMusic = document.getElementById('bgMusic');
   let opened = false;
 
-  // Lluvia constante de princesa (brillos cayendo)
+  // Lluvia sutil de princesa (ahora más lenta, suave y delicada de fondo)
   function startPrincessRain() {
     setInterval(() => {
       const rain = document.createElement('div');
       rain.className = 'rain-spark';
-      const size = 4 + Math.random() * 6;
+      const size = 3 + Math.random() * 4;
       rain.style.width = size + 'px';
       rain.style.height = size + 'px';
       rain.style.left = Math.random() * window.innerWidth + 'px';
-      rain.style.animationDuration = (2 + Math.random() * 3) + 's';
+      rain.style.animationDuration = (4 + Math.random() * 4) + 's';
       document.body.appendChild(rain);
-      setTimeout(() => rain.remove(), 5000);
-    }, 150);
+      setTimeout(() => rain.remove(), 8000);
+    }, 450);
   }
 
   // Brillo de princesa (explosión al abrir)
   function spawnSparks(x, y) {
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 40; i++) {
       const spark = document.createElement('div');
       spark.className = 'spark';
-      const angle = (Math.PI * 2 * i) / 45 + (Math.random() * 0.3);
-      const dist = 80 + Math.random() * 160;
+      const angle = (Math.PI * 2 * i) / 40 + (Math.random() * 0.3);
+      const dist = 70 + Math.random() * 140;
       spark.style.left = x + 'px';
       spark.style.top = y + 'px';
       spark.style.setProperty('--x', Math.cos(angle) * dist + 'px');
@@ -223,7 +223,7 @@ footer{text-align:center;color:#766b52;font:10px Arial,sans-serif;letter-spacing
     const cy = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
     spawnSparks(cx, cy);
 
-    // Inicia la lluvia mágica de princesa
+    // Inicia la lluvia mágica sutil de princesa
     startPrincessRain();
 
     if (bgMusic) {
